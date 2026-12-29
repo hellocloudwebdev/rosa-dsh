@@ -267,3 +267,11 @@ npm run verify
 1. **DNS TOCTOU on Custom Provider URLs**: The server validates provider hostnames against DNS before making outbound fetch calls (`assertPublicHost`). However, because Node's native `fetch` performs its own internal DNS resolution, a theoretical Time-of-Check to Time-of-Use window exists if an attacker controls a split-horizon authoritative DNS server with sub-millisecond TTLs. Full protection against this requires custom socket connection pinning, which web-standard `fetch` does not currently expose.
 2. **Serverless Active Runs Memory Map**: Active streaming runs are tracked in-memory (`activeRuns` Map in `server/api.ts`). In serverless environments (like Vercel), `/chat/cancel` will only reach the running request if the cancellation request lands on the identical warm serverless container instance.
 3. **Database Latency on Vercel**: Using Cloudflare D1 over HTTP REST from Vercel Functions introduces ~40–80ms HTTP round-trip latency per batch query compared to co-located SQLite. This is an expected trade-off of combining free-tier compute with free-tier edge storage.
+
+---
+
+## Support
+
+If you find this project helpful, consider supporting my work:
+
+[![Buy Me a Coffee](https://img.shields.io/badge/Buy_Me_a_Coffee-neerajdeve-FFDD00?style=for-the-badge&logo=buy-me-a-coffee&logoColor=black)](https://buymeacoffee.com/neerajdeve)
